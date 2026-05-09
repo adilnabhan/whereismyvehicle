@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔧 WorkshopNear — Nearest Workshop Finder Platform
 
-## Getting Started
+> Like Swiggy/Zomato, but for auto repair shops. Discover nearby workshops, book instantly, track your vehicle in real-time, and manage your workshop business.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## ✨ Features
+
+### 👤 Customer Side
+- **📍 Nearest Workshop Finder** — GPS-based discovery with interactive dark-themed map
+- **⭐ Ratings & Reviews** — Star ratings with detailed written reviews
+- **🔍 Smart Search & Filters** — Filter by service, rating, distance, open status
+- **📅 Instant Booking** — Select service, date/time, confirm in seconds
+- **🛣️ Live Vehicle Tracking** — Swiggy-style progress tracker with map
+- **🔔 Smart Notifications** — Night hold, delay, ready alerts
+- **👤 Profile & Vehicle Management** — Store vehicle details, booking history
+
+### 🔧 Workshop Side
+- **📊 Dashboard** — Today's jobs, earnings, performance metrics
+- **📋 Job Management** — Accept/reject/start/complete/delay jobs
+- **📣 Custom Notifications** — Send alerts directly to customers
+- **🌙 Night/Delay Alerts** — Mark vehicles as night hold or delayed
+- **⚙️ Workshop Settings** — Manage profile, services, working hours
+
+## 🚀 Quick Start
 
 ```bash
+# Clone the repo
+git clone https://github.com/adilnabhan/whereismyvehicle.git
+cd whereismyvehicle
+
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🗺️ Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Description |
+|---|---|
+| `/` | Home — Map + workshop discovery |
+| `/workshops/[id]` | Workshop detail — services, reviews, map |
+| `/book/[workshopId]` | Book a service |
+| `/bookings` | My bookings list |
+| `/tracking/[bookingId]` | Live vehicle tracking |
+| `/notifications` | Notification center |
+| `/profile` | User profile |
+| `/workshop/login` | Workshop portal login |
+| `/workshop/register` | Workshop registration |
+| `/workshop/dashboard` | Workshop management dashboard |
 
-## Learn More
+## 🧱 Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Maps | Leaflet + OpenStreetMap (Dark theme) |
+| Icons | Lucide React |
+| Database | Supabase (Postgres) — optional |
+| Auth | Supabase Auth — optional |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+workshopnear/
+├── app/
+│   ├── page.tsx                    # Home page
+│   ├── layout.tsx                  # Root layout
+│   ├── globals.css                 # Design system
+│   ├── workshops/[id]/page.tsx     # Workshop detail
+│   ├── book/[workshopId]/page.tsx  # Booking flow
+│   ├── bookings/page.tsx           # My bookings
+│   ├── tracking/[bookingId]/page.tsx # Vehicle tracking
+│   ├── notifications/page.tsx      # Notifications
+│   ├── profile/page.tsx            # User profile
+│   └── workshop/
+│       ├── login/page.tsx          # Workshop login
+│       ├── register/page.tsx       # Workshop registration
+│       └── dashboard/page.tsx      # Workshop dashboard
+├── components/
+│   ├── Navbar.tsx                  # Navigation bar
+│   ├── WorkshopCard.tsx            # Workshop listing card
+│   ├── MapView.tsx                 # Interactive map
+│   ├── ReviewCard.tsx              # Review display
+│   └── BookingCard.tsx             # Booking display
+├── lib/
+│   ├── types.ts                    # TypeScript types
+│   ├── mock-data.ts                # Demo data
+│   ├── utils.ts                    # Utility functions
+│   └── supabase.ts                 # Supabase client
+```
 
-## Deploy on Vercel
+## 🎨 Design
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Dark glassmorphic theme** with gradient accents
+- **Animated UI** with slide-up, fade-in, and glow effects
+- **Custom dark map tiles** from CartoDB
+- **Responsive** — works on mobile, tablet, and desktop
+- **Premium feel** — curated color palette, smooth transitions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📝 License
+
+MIT
